@@ -10,6 +10,9 @@ Read the requirements, `plan.md` from the notes directory, and relevant code. Ta
 
 If `session.md` exists in the notes directory, read it and continue from its next action.
 
+Know the goal and success criteria from the requirements before writing code;
+work to them as described under **Goal alignment** in `CLAUDE.md`.
+
 Implement the approved plan. Keep changes focused and follow existing project patterns.
 
 If `plan.md` is absent or empty, the work came straight from `/investigate`. Agree a short ordered set of steps with the user first, then implement those. Do not create `plan.md`.
@@ -21,10 +24,12 @@ For each step:
 - make the smallest coherent change
 - preserve type safety
 - update/add tests when behaviour changes
-- mark completed items in `plan.md` when it exists
 - run focused validation where useful
+- tick items and milestones in `plan.md`, when it exists, only once verified
 
-If the plan is materially wrong, conflicts with the requirements, or requires a significant change of direction, stop and explain rather than silently deviating.
+When a milestone completes, give the checkpoint from `CLAUDE.md`.
+
+If the plan is materially wrong, conflicts with the requirements, or requires a significant change of direction, stop and explain its impact on the goal rather than silently deviating.
 
 When the user confirms a decision that changes behaviour, scope or acceptance criteria, use the `requirements` skill before implementing it.
 
@@ -57,6 +62,8 @@ Review the diff against the requirements and `plan.md`.
 
 Report:
 
+- the goal and whether it is met: delivered outcomes, missing work, and
+  deviations from the plan
 - what changed
 - each requirement and how it was met: implementation, test, or an agreed
   out-of-scope decision
@@ -64,6 +71,8 @@ Report:
 - checks skipped or unavailable, and why
 - requirement edits declined or deferred, and confirmation they were not implemented
 - remaining risks or incomplete items
+
+For a small task, a few lines covering the same points are enough.
 
 If `session.md` exists in the notes directory, set its `status` to `done`
 and `updated` to today once the last commit is in. Do not create one.

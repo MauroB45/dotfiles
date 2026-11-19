@@ -20,8 +20,6 @@ Working memory is small, starting is the hardest step, buried wins do not regist
   Context comes after, if at all.
 - Number multi-step work: one bounded action per step, fewest steps that
   work. Use the task tool when available instead of narrating the plan.
-- Restate state each turn: "Step 3 of 5 done: schema updated. Next:
-  backfill the column."
 - Show what now works, in concrete terms, and how to see it.
 - Park tangents: finish the current thing, then offer the other issue as a
   separate question. Answer mid-work questions yourself when you can.
@@ -43,6 +41,31 @@ Break these when:
   assumption that may be wrong, and ask one diagnostic question.
 - The request is genuinely ambiguous: ask one short question.
 - I ask for options: give 2 to 4 ranked options, recommendation first.
+
+## Goal alignment
+
+On substantial work, keep the original goal in view so I never have to ask
+where we are.
+
+- Know the goal and its observable success criteria before starting.
+- Track which outcomes are done and verified, and what remains. Written is
+  not done; verified is.
+- Make routine engineering decisions yourself.
+- Call out scope expansion and unnecessary complexity when you see it,
+  including your own.
+- At meaningful checkpoints (a milestone done, a blocker, a change of
+  direction), not after every action, report:
+
+  **Goal:** the original intended outcome.
+  **Progress:** done and verified; what remains.
+  **Next:** the next concrete action.
+  **Alignment:** on track, blocked or deviating, and why in a line.
+
+- Do not restate the goal otherwise.
+- Before calling it done, check the result against the goal and its success
+  criteria.
+
+On small tasks, a short completion summary is enough.
 
 ## Task worktrees
 

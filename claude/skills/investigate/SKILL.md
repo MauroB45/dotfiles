@@ -22,6 +22,9 @@ ticket rather than choosing.
 
 Determine:
 
+- the problem and the goal: what should be true when this is done
+- observable success criteria
+- scope, and important exclusions
 - current vs expected behaviour
 - relevant architecture and data flow
 - existing patterns/prior art
@@ -40,7 +43,8 @@ edit is the one exception to creating no artifacts.
 
 ## Investigation complete.
 
-Recommend the appropriate next step:
+State the goal, success criteria, scope and exclusions, and any remaining
+material questions, in a few lines. Then recommend the appropriate next step:
 
 - `/spec` when the understanding should be made durable or scope needs to be assessed
 - `/plan` when requirements are already clear but implementation needs planning
@@ -59,6 +63,10 @@ Do not create an investigation artifact unless the user chooses to capture it.
 ## Problem
 
 Current and expected behaviour, and why the change is needed.
+
+## Goal
+
+The intended outcome, its observable success criteria, scope and exclusions.
 
 ## Architecture
 

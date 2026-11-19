@@ -115,7 +115,8 @@ Take the ticket key from the branch name (`{ticket}/{detail}`).
 
 ## Summary
 
-A concise explanation of the technical approach.
+The goal and its success criteria in a line or two, then a concise
+explanation of the technical approach.
 
 ## Implementation Decisions
 
@@ -132,7 +133,14 @@ Avoid brittle file-path-heavy instructions unless a particular location is impor
 
 ## Implementation
 
-- [ ] Ordered implementation step
+For substantial work, group the steps under a few outcome-based milestones,
+each with an observable completion check. A milestone often matches a commit
+boundary. A small change keeps a flat list of steps.
+
+### Milestone 1: <outcome>
+
+Done when: <observable check>
+
 - [ ] Ordered implementation step
 - [ ] Ordered implementation step
 
