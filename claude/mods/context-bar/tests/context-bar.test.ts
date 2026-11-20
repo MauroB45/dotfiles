@@ -12,6 +12,8 @@ const BAND = {
 const BREAKDOWN = {
   categories: [
     { name: 'System prompt', tokens: 3000, color: 'promptBorder', isDeferred: false, kind: 'used' },
+    { name: 'System tools', tokens: 12000, color: 'inactive', isDeferred: false, kind: 'used' },
+    { name: 'Memory files', tokens: 1000, color: 'warning', isDeferred: false, kind: 'used' },
     { name: 'Messages', tokens: 43000, color: 'permission', isDeferred: false, kind: 'used' },
     { name: 'MCP tools', tokens: 900, color: 'suggestion', isDeferred: true, kind: 'deferred' },
     { name: 'Free space', tokens: 121000, color: 'inactive', isDeferred: false, kind: 'free' },
@@ -44,6 +46,11 @@ test('draws the bar and legend above the prompt', async ($, on) => {
   expect(await ui.find({ type: 'Text', text: ' 46k/200k 23%' })).toBeDefined()
   expect(await ui.find({ type: 'Text', text: 'System prompt 3.0k' })).toBeDefined()
   expect(await ui.find({ type: 'Text', text: 'Messages 43k' })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: 'System tools 12k' })).toBeDefined()
+  // Only the three largest used categories are named
+  expect(await ui.find({ type: 'Text', text: /Memory files/ })).toBeUndefined()
+  expect(await ui.find({ type: 'Text', text: /Free space/ })).toBeUndefined()
+  expect(await ui.find({ type: 'Text', text: /Autocompact buffer/ })).toBeUndefined()
   // Deferred tool schemas sit outside the window
   expect(await ui.find({ type: 'Text', text: /MCP tools/ })).toBeUndefined()
   // Other mods' band content is kept

@@ -4,6 +4,9 @@ let breakdown = null
 // Whether the bar shows. Saved in $.store so the choice outlasts the session.
 let enabled = true
 
+// How many categories the legend names, largest first
+const LEGEND_SIZE = 3
+
 // The bar's character for each kind of row. Deferred tool schemas sit outside
 // the window, so they are left out of the bar.
 const BLOCKS = { used: '█', buffer: '▒', free: '░' }
@@ -128,7 +131,12 @@ export function register(on) {
       ],
     })
 
-    const entries = rows.map((row) => ({ row, label: row.name + ' ' + formatTokens(row.tokens) }))
+    // Name only the largest used categories; the bar already shows the rest
+    const entries = rows
+      .filter((row) => row.kind === 'used')
+      .sort((a, b) => b.tokens - a.tokens)
+      .slice(0, LEGEND_SIZE)
+      .map((row) => ({ row, label: row.name + ' ' + formatTokens(row.tokens) }))
     const legend = linesOf(entries, columns).map((line) =>
       Box({
         flexDirection: 'row',
