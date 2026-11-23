@@ -55,8 +55,9 @@ WORKTREE_ROOT="${REPO_PATH}-reviews"
 WORKTREE="$WORKTREE_ROOT/pr-$PR"
 
 # The review doc is scratch for one review, so it lives in the worktree and
-# goes with it. Git ignores it through the global ignore file.
-REVIEW_FILE="$WORKTREE/.claude/review.md"
+# goes with it. Git ignores it through the global ignore file. It stays out of
+# .claude/, where Claude Code asks before every edit and a headless run can't.
+REVIEW_FILE="$WORKTREE/.review/review.md"
 
 if [[ -z "${OBSIDIAN_VAULT:-}" ]]; then
   echo "OBSIDIAN_VAULT is not configured"
@@ -86,17 +87,39 @@ allow_notes_dir() {
 # that shell ends the review. The prompt is sent by hand, because the
 # extension's open URI lands in the last active window, not the new one.
 open_review() {
-  local PROMPT="$1"
+  local NEXT="$1"
 
   allow_notes_dir
   code "$WORKTREE"
 
-  echo "In the VS Code Claude chat, run: $PROMPT"
+  echo "$NEXT"
   echo "Type exit here when finished."
   echo
 
   cd "$WORKTREE"
   "$SHELL" || true
+}
+
+# Write the review doc before the chat opens. No one is there to approve a
+# prompt, so anything not pre-approved is denied: the only write allowed is the
+# review doc, and GitHub writes stay blocked by the gh-api-read-only hook.
+run_review() {
+  allow_notes_dir
+
+  echo "Claude is reviewing PR #$PR. This takes a few minutes..."
+
+  if (cd "$WORKTREE" && claude -p "/review-pr" \
+    --permission-mode dontAsk \
+    --allowedTools "Edit(./.review/review.md)" \
+    --add-dir "$NOTES_DIR"); then
+    echo
+    echo "Review written to $REVIEW_FILE"
+    return 0
+  fi
+
+  echo
+  echo "The automatic review failed. Run /review-pr in the chat instead."
+  return 1
 }
 
 offer_removal() {
@@ -116,7 +139,7 @@ if [[ "$DONE" == true ]]; then
     exit 1
   fi
 
-  open_review "/review-retro $REPO $PR"
+  open_review "In the VS Code Claude chat, run: /review-retro $REPO $PR"
   offer_removal
   exit 0
 fi
@@ -148,7 +171,7 @@ fi
 cd "$WORKTREE"
 gh pr checkout "$PR" --repo "$REPO" --detach --force
 
-mkdir -p "$WORKTREE/.claude"
+mkdir -p "$WORKTREE/.review"
 
 FILES="$(
   jq -r '.files[] | "- `" + .path + "`"' <<<"$META"
@@ -216,5 +239,9 @@ echo "When the review is finished: /review-retro $REPO $PR, then exit"
 echo "To finish later instead:      review-pr --done $REPO $PR"
 echo
 
-open_review "/review-pr"
+if run_review; then
+  open_review "Read the review in VS Code. Ask the chat about anything in it."
+else
+  open_review "In the VS Code Claude chat, run: /review-pr"
+fi
 offer_removal

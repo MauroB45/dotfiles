@@ -13,7 +13,7 @@ time.
 
 ## Inputs
 
-- `.claude/review.md` at the worktree root, holding Claude's findings
+- `.review/review.md` at the worktree root, holding Claude's findings
 - the repository and PR number, from the arguments or the Context section of
   `review.md`
 - the comments the reviewer posted on the PR, read with `gh`:

@@ -55,7 +55,7 @@ export REPO_ALIASES="geppetto-sender-ui=sender-ui"
 
 `OBSIDIAN_VAULT` points at the Obsidian vault holding ticket notes and review logs. `new-task` and `review-pr --done` exit without it.
 
-`new-task` and `review-pr` open the worktree in VS Code and run Claude in its chat. When the vault is under `~/Documents`, give Visual Studio Code access to the Documents folder in **System Settings → Privacy & Security → Files and Folders**, or macOS blocks the chat from reading the notes.
+`new-task` and `review-pr` open the worktree in VS Code and run Claude in its chat. `review-pr` first runs `/review-pr` headless in the terminal, so the review doc is written before the chat opens; if that fails, run `/review-pr` in the chat. When the vault is under `~/Documents`, give Visual Studio Code access to the Documents folder in **System Settings → Privacy & Security → Files and Folders**, or macOS blocks the chat from reading the notes.
 
 `CODE_ROOT` is where repositories are cloned, and it defaults to `~/Code/work`. `review-pr` uses it to find the clone for a pull request, and `tasks` to find task worktrees.
 

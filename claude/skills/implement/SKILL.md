@@ -58,21 +58,21 @@ Do not hide failures; distinguish introduced failures from existing ones.
 
 ## Complete
 
-Review the diff against the requirements and `plan.md`.
+Once the steps are implemented and validated, and before preparing the last
+commit, run the `review-change` skill on the whole change. Do not wait to be
+asked.
 
-Report:
+Its summary is the completion report. Add, when they apply:
 
-- the goal and whether it is met: delivered outcomes, missing work, and
-  deviations from the plan
-- what changed
-- each requirement and how it was met: implementation, test, or an agreed
-  out-of-scope decision
-- validation performed, with results
-- checks skipped or unavailable, and why
-- requirement edits declined or deferred, and confirmation they were not implemented
-- remaining risks or incomplete items
+- what changed, in a few lines
+- deviations from `plan.md`
+- requirement edits declined or deferred, and confirmation they were not
+  implemented
 
 For a small task, a few lines covering the same points are enough.
+
+Prepare the last commit only once the review reports ready, or the user
+accepts the open items it lists.
 
 If `session.md` exists in the notes directory, set its `status` to `done`
 and `updated` to today once the last commit is in. Do not create one.
@@ -103,6 +103,8 @@ At each boundary:
 2. review the diff
 3. prepare the commit message following the procedure in `CLAUDE.md`, and present it with a review brief (see **Review brief**) before waiting for approval
 4. give me the commit command and wait until I say it is committed, then continue
+
+At the last boundary, complete the review (see **Complete**) before step 3.
 
 Do not force one commit per checklist item.
 

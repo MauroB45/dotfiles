@@ -14,7 +14,7 @@ The goal is to prepare the human reviewer, not replace them.
 
 Read:
 
-- `.claude/review.md` at the worktree root
+- `.review/review.md` at the worktree root
 - the PR description, with `gh pr view <PR URL> --json body`, taking the URL
   from the Context section of `review.md`. Don't copy it into the doc.
 - the PR diff
@@ -50,31 +50,21 @@ Prioritize findings in this order:
 
 Do not focus on formatting or lint issues already enforced by tooling.
 
-## Vue-specific checks
+## Reviewer agents
 
-When relevant, look for:
+Use the read-only reviewer agents for the detailed checks:
 
-- lost reactivity through destructuring
-- unnecessary watchers
-- watchers without cleanup
-- duplicated derived state instead of computed values
-- stale async responses
-- lifecycle cleanup problems
-- mutation of props
-- incorrect ref/value handling
-- composables with hidden side effects
+1. Write the diff under review to a file: the whole PR, from
+   `git merge-base origin/<base branch> HEAD`, or on a re-review, from the
+   reviewed commit when it is still reachable (see **Re-reviews**). Write it with `git diff <from> > .review/review.diff`.
+2. Choose and run the agents as in the **Choose reviewers** and **Run**
+   sections of `~/.claude/skills/review-change/SKILL.md`. Pass the PR
+   description as the requirements, and `review-lessons.md`.
+3. Confirm each finding against the code yourself, drop what you cannot
+   confirm, and then classify and group the survivors as below.
 
-## Test checks
-
-Prefer behavioural tests over implementation-detail tests.
-
-Look for:
-
-- missing edge cases
-- missing error paths
-- tests that can pass for the wrong reason
-- excessive mocking
-- assertions that do not verify meaningful behaviour
+The agents inform the review; read the change yourself as well. Remove
+`.review/review.diff` when done.
 
 ## Findings
 
@@ -145,7 +135,7 @@ When `review.md` records a reviewed commit, this is a later round:
 
 ## Output
 
-Update `.claude/review.md` at the worktree root.
+Update `.review/review.md` at the worktree root.
 
 Set **Reviewed commit** to the commit you reviewed.
 

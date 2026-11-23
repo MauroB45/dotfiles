@@ -1,6 +1,6 @@
 .DS_Store
 
 **/.claude/commit-message
-**/.claude/review.md
+**/.review/
 **/.claude/.cc-writes/
 **/.claude/settings.local.json
