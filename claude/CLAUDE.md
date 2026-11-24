@@ -88,6 +88,16 @@ directory. Resolve it from there rather than assuming a path.
 - Never hide, ignore, or work around failing validation without explaining why.
 - Distinguish failures introduced by your changes from pre-existing failures.
 
+## Code comments
+
+- Comment the why the code cannot show: a reason, constraint or
+  non-obvious consequence. Do not narrate what the code does.
+- Do not repeat detail the ticket, tests or code already hold: examples,
+  formats, edge cases. Tests are where examples live.
+- When a requirement changes, touch a comment only if its reason changed.
+  A correction does not earn a new clause.
+- Keep comments short. Cut any clause that adds no reason.
+
 ## Requirements
 
 A Jira ticket is the source of truth for its requirements; local work without
@@ -113,6 +123,9 @@ changes behaviour, scope or acceptance criteria, use the `requirements` skill.
 - Never amend existing commits unless explicitly requested.
 - Review the diff before preparing a commit.
 - Always ask before updating a PR template
+- When editing a PR description, read the current one immediately before
+  writing, and change only the sections the update is about. Show the full
+  new description and get approval before writing.
 - Run `gh` as a bare command, never after `cd`, `&&`, `$(...)` or before a
   pipe. Only a bare `gh` skips the sandbox; inside it, TLS and the keychain
   are blocked. Use `-R owner/repo`, `--jq` and `--template` instead, and
